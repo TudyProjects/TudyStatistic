@@ -1,0 +1,14 @@
+# TudyStatistic Yapılandırması (MiniMessage formatı desteklenir)
+
+dialog:
+  title: "<aqua><player></aqua>"
+  full-profile-title: "<aqua>Detaylı Profil · <white><player></white></aqua>"
+  full-profile-button: "<white>Detaylı Profili Görüntüle</white>"
+  back-button: "<gray>← Geri Dön</gray>"
+  close-button: "<gray>Kapat</gray>"
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudyStatistic"

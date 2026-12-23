@@ -1,0 +1,19 @@
+# TudyStatistic Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  player-not-found:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>adlı oyuncu sunucuda bulunamadı.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyStatistic yapılandırması ve mesajları yenilendi.</gray>"

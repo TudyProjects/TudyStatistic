@@ -1,0 +1,20 @@
+name: TudyStatistic
+version: '${version}'
+main: com.tudysmp.tudystatistic.TudyStatisticPlugin
+api-version: '26.4.1'
+softdepend: [Vault, TudyFriends]
+description: TudySMP için Paper Dialog API tabanlı oyuncu istatistik eklentisi.
+authors:
+  - tudy314
+commands:
+  stats:
+    description: Kendi veya başka bir oyuncunun istatistiklerini gösterir.
+    aliases: [istatistik, istatistikler]
+    usage: /stats [oyuncu]
+  tudystatistic:
+    description: TudyStatistic yönetim komutu.
+    usage: /tudystatistic reload
+permissions:
+  tudystatistic.admin:
+    description: TudyStatistic yönetim ve reload yetkisi.
+    default: op
