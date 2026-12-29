@@ -1,0 +1,38 @@
+# TudyStatistic Mesaj Yapılandırması
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanmak için yetkin yok.</gray>"
+
+  player-not-found:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>adlı oyuncu sunucuda bulunamadı.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyStatistic yapılandırması ve mesajları yenilendi.</gray>"
+
+dialog:
+  title: "<aqua><player></aqua>"
+  full-profile-title: "<aqua>ᴅᴇᴛᴀʏʟɪ ᴘʀᴏꜰɪʟ · <white><player></white></aqua>"
+  full-profile-button: "<white>Detaylı Profili Görüntüle</white>"
+  back-button: "<gray>← Geri Dön</gray>"
+  label-money: "Para: "
+  label-playtime: "Oynama Süresi: "
+  label-kills: "Öldürme: "
+  label-deaths: "Ölüm: "
+  label-shards: "Shard: "
+  label-friends: "Arkadaşlar: "
+  label-mob-kills: "Öldürülen Yaratık: "
+  label-blocks-mined: "Kırılan Blok: "
+  label-blocks-placed: "Koyulan Blok: "
+  label-first-join: "İlk Giriş: "
+  label-last-seen: "Son Görülme: "
+  online-now: "Şu an çevrimiçi"
+  unknown: "Bilinmiyor"

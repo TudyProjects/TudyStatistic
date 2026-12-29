@@ -1,0 +1,38 @@
+# TudyStatistic Messages (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+  player-not-found:
+    type: ACTIONBAR
+    text: "<white><target></white> <gray>was not found.</gray>"
+
+  reloaded:
+    type: CHAT
+    text: "<gray>TudyStatistic configuration and messages reloaded.</gray>"
+
+dialog:
+  title: "<aqua><player></aqua>"
+  full-profile-title: "<aqua>ꜰᴜʟʟ ᴘʀᴏꜰɪʟᴇ · <white><player></white></aqua>"
+  full-profile-button: "<white>View Full Profile</white>"
+  back-button: "<gray>← Back</gray>"
+  label-money: "Balance: "
+  label-playtime: "Playtime: "
+  label-kills: "Kills: "
+  label-deaths: "Deaths: "
+  label-shards: "Shards: "
+  label-friends: "Friends: "
+  label-mob-kills: "Mob Kills: "
+  label-blocks-mined: "Blocks Mined: "
+  label-blocks-placed: "Blocks Placed: "
+  label-first-join: "First Join: "
+  label-last-seen: "Last Seen: "
+  online-now: "Online now"
+  unknown: "Unknown"

@@ -74,7 +74,7 @@ public final class StatsDialogService {
                 }
 
                 Component title = messageService.parse(
-                        plugin.getConfig().getString("dialog.title", "<aqua><player></aqua>"),
+                        messageService.getString("dialog.title", "<aqua><player></aqua>"),
                         Placeholder.unparsed("player", targetName)
                 );
 
@@ -85,35 +85,35 @@ public final class StatsDialogService {
                     skull.setItemMeta(meta);
                 }
 
-                Component statsBody = Component.text("Para: ", NamedTextColor.GRAY)
+                Component statsBody = Component.text(messageService.getString("dialog.label-money", "Money: "), NamedTextColor.GRAY)
                         .append(Component.text("$ ", NamedTextColor.AQUA))
                         .append(Component.text(money, NamedTextColor.WHITE))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Oynama Süresi: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-playtime", "Playtime: "), NamedTextColor.GRAY))
                         .append(Component.text(playtime, NamedTextColor.WHITE))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Öldürme: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-kills", "Kills: "), NamedTextColor.GRAY))
                         .append(Component.text(String.valueOf(kills), NamedTextColor.WHITE))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Ölüm: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-deaths", "Deaths: "), NamedTextColor.GRAY))
                         .append(Component.text(String.valueOf(deaths), NamedTextColor.WHITE))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Shard: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-shards", "Shards: "), NamedTextColor.GRAY))
                         .append(Component.text(hooks.formatBalance(shards), NamedTextColor.AQUA))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Arkadaşlar: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-friends", "Friends: "), NamedTextColor.GRAY))
                         .append(Component.text(String.valueOf(friends), NamedTextColor.WHITE));
 
                 Component fullProfileLabel = messageService.parse(
-                        plugin.getConfig().getString("dialog.full-profile-button", "<white>Detaylı Profili Görüntüle</white>")
+                        messageService.getString("dialog.full-profile-button", "<white>View Full Profile</white>")
                 );
                 Component backLabel = messageService.parse(
-                        plugin.getConfig().getString("dialog.back-button", "<gray>← Geri Dön</gray>")
+                        messageService.getString("dialog.back-button", "<gray>← Back</gray>")
                 );
 
                 ActionButton fullProfileButton = ActionButton.builder(fullProfileLabel)
@@ -180,14 +180,15 @@ public final class StatsDialogService {
 
             String minedStr = INT_FORMAT.format(blocksMined);
             String placedStr = INT_FORMAT.format(blocksPlaced);
+            String unknown = messageService.getString("dialog.unknown", "Unknown");
             String firstJoin = target.getFirstPlayed() > 0
                     ? Instant.ofEpochMilli(target.getFirstPlayed()).atZone(ZoneId.systemDefault()).format(DATE_FORMATTER)
-                    : "Bilinmiyor";
+                    : unknown;
             String lastSeen = target.isOnline()
-                    ? "Şu an çevrimiçi"
+                    ? messageService.getString("dialog.online-now", "Online now")
                     : (target.getLastSeen() > 0
                             ? Instant.ofEpochMilli(target.getLastSeen()).atZone(ZoneId.systemDefault()).format(DATE_TIME_FORMATTER)
-                            : "Bilinmiyor");
+                            : unknown);
 
             viewer.getScheduler().run(plugin, t -> {
                 if (!viewer.isOnline()) {
@@ -195,31 +196,31 @@ public final class StatsDialogService {
                 }
 
                 Component title = messageService.parse(
-                        plugin.getConfig().getString("dialog.full-profile-title", "<aqua>DETAYLI PROFİL · <white><player></white>"),
+                        messageService.getString("dialog.full-profile-title", "<aqua>ꜰᴜʟʟ ᴘʀᴏꜰɪʟᴇ · <white><player></white>"),
                         Placeholder.unparsed("player", targetName)
                 );
 
-                Component detailsBody = Component.text("Öldürülen Yaratık: ", NamedTextColor.GRAY)
+                Component detailsBody = Component.text(messageService.getString("dialog.label-mob-kills", "Mob Kills: "), NamedTextColor.GRAY)
                         .append(Component.text(INT_FORMAT.format(mobKills), NamedTextColor.WHITE))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Kırılan Blok: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-blocks-mined", "Blocks Mined: "), NamedTextColor.GRAY))
                         .append(Component.text(minedStr, NamedTextColor.AQUA))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Koyulan Blok: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-blocks-placed", "Blocks Placed: "), NamedTextColor.GRAY))
                         .append(Component.text(placedStr, NamedTextColor.AQUA))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("İlk Giriş: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-first-join", "First Join: "), NamedTextColor.GRAY))
                         .append(Component.text(firstJoin, NamedTextColor.WHITE))
                         .append(Component.newline())
                         .append(Component.newline())
-                        .append(Component.text("Son Görülme: ", NamedTextColor.GRAY))
+                        .append(Component.text(messageService.getString("dialog.label-last-seen", "Last Seen: "), NamedTextColor.GRAY))
                         .append(Component.text(lastSeen, target.isOnline() ? NamedTextColor.GREEN : NamedTextColor.WHITE));
 
                 Component backLabel = messageService.parse(
-                        plugin.getConfig().getString("dialog.back-button", "<gray>← Geri Dön</gray>")
+                        messageService.getString("dialog.back-button", "<gray>← Back</gray>")
                 );
 
                 ActionButton backButton = ActionButton.builder(backLabel)
